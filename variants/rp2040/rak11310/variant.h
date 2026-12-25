@@ -55,6 +55,20 @@
 #define SX126X_DIO3_TCXO_VOLTAGE 1.8
 #endif
 
+#define HAS_GPS 1
+#define GPS_SERIAL_PORT Serial2
+#define GPS_RX_PIN 5
+#define GPS_TX_PIN 4
+//#define GPS_RX_PIN 1
+//#define GPS_TX_PIN 0
+#define GPS_BAUDRATE 115200
+#define GPS_BAUDRATE_FIXED 1
+#define GPS_PASSIVE_ONLY
+
+#ifndef GPS_DEBUG
+#define GPS_DEBUG 0
+#endif
+
 #define HAS_ETHERNET 1
 #define PIN_ETHERNET_RESET 7 // IO3
 #define PIN_ETHERNET_SS 17

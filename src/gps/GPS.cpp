@@ -902,7 +902,8 @@ bool GPS::setup()
 {
     if (!didSerialInit) {
         int msglen = 0;
-        if (tx_gpio && gnssModel == GNSS_MODEL_UNKNOWN) {
+        if (gnssModel == GNSS_MODEL_UNKNOWN) {
+        //if (tx_gpio && gnssModel == GNSS_MODEL_UNKNOWN) {
             if (!hasProbeCache && !triedProbeCache) {
                 (void)loadProbeCache();
             }
@@ -2498,6 +2499,10 @@ std::unique_ptr<GPS> GPS::createGps()
 #if defined(GPS_TX_PIN)
     if (!_tx_gpio)
         _tx_gpio = GPS_TX_PIN;
+#ifdef ARCH_RP2040
+    _tx_gpio = GPS_TX_PIN;
+    _rx_gpio = GPS_RX_PIN; // TEMPORARY: ignore the bad saved tx_gpio
+#endif
 #endif
 #if defined(PIN_GPS_EN)
     if (!_en_gpio)
